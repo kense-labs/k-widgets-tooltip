@@ -1,6 +1,6 @@
 package {
     name = "widgets_tooltip"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1228 K 悬浮信息 (用户界面 / 通用控件)"

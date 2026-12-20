@@ -14,5 +14,12 @@ fn main() {
     var top = widgets_tooltip::TipSpec { viewport_w: 200, viewport_h: 120, anchor_x: 50, anchor_y: 10, anchor_w: 40, anchor_h: 20, tip_w: 60, tip_h: 20, gap: 4 };
     let r2 = widgets_tooltip::position_tip(top);
     assert(r2.ok && !r2.placed_above && r2.y == 34);
+    assert(widgets_tooltip::tooltip_diagnostic(0) == "ok");
+    assert(widgets_tooltip::tooltip_diagnostic(1) == "invalid_tooltip_geometry");
+    assert(widgets_tooltip::tooltip_diagnostic(2) == "tooltip_exceeds_viewport");
+    assert(widgets_tooltip::tooltip_diagnostic(99) == "unknown_error");
+    var cov_s_1 = widgets_tooltip::TipSpec { viewport_w: 0, viewport_h: 120, anchor_x: 50, anchor_y: 60, anchor_w: 40, anchor_h: 20, tip_w: 60, tip_h: 20, gap: 4 };
+    let cov_r_1 = widgets_tooltip::position_tip(cov_s_1);
+    assert(!cov_r_1.ok && cov_r_1.rc == 1);
     print("E2E OK");
 }
