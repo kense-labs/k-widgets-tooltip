@@ -1,6 +1,6 @@
 # k-widgets-tooltip
 
-K1228 · 悬浮信息 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1228 · 悬浮信息 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 悬浮提示框位置与延迟显示计算器，在锚点上方优先展示并在视口顶部空间不足时自动切至下方。
 
@@ -11,7 +11,7 @@ K1228 · 悬浮信息 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import widgets_tooltip;`：
 
 ```sh
-k add kense-labs/k-widgets-tooltip --version "^0.1.0"
+k add kense-labs/k-widgets-tooltip --version "^0.1.1"
 k lock
 k audit
 ```
