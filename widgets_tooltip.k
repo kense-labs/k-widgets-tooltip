@@ -1,7 +1,7 @@
 namespace widgets_tooltip;
 
 import std;
-import .internal.core;
+import .internal.widgets_tooltip_core;
 
 struct TipSpec {
     viewport_w: i64 = 200,
@@ -38,11 +38,11 @@ fn position_tip(spec: TipSpec&) -> TipPlacement {
         return TipPlacement { ok: false, rc: 2, .. };
     }
     let center_x = spec.anchor_x + (spec.anchor_w - spec.tip_w) / 2;
-    let x = core::clamp_i64(center_x, 0, spec.viewport_w - spec.tip_w);
+    let x = widgets_tooltip_core::clamp_i64(center_x, 0, spec.viewport_w - spec.tip_w);
     let above_y = spec.anchor_y - spec.gap - spec.tip_h;
     if above_y >= 0 {
-        return TipPlacement { ok: true, rc: 0, x: x, y: core::clamp_i64(above_y, 0, spec.viewport_h - spec.tip_h), placed_above: true };
+        return TipPlacement { ok: true, rc: 0, x: x, y: widgets_tooltip_core::clamp_i64(above_y, 0, spec.viewport_h - spec.tip_h), placed_above: true };
     }
-    let below_y = core::clamp_i64(spec.anchor_y + spec.anchor_h + spec.gap, 0, spec.viewport_h - spec.tip_h);
+    let below_y = widgets_tooltip_core::clamp_i64(spec.anchor_y + spec.anchor_h + spec.gap, 0, spec.viewport_h - spec.tip_h);
     return TipPlacement { ok: true, rc: 0, x: x, y: below_y, placed_above: false };
 }
