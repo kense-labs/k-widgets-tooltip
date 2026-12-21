@@ -23,14 +23,14 @@ struct TipPlacement {
     placed_above: bool = false,
 }
 
-fn tooltip_diagnostic(rc: i64) -> const u8[:] {
+inline fn tooltip_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_tooltip_geometry"; }
     if rc == 2 { return "tooltip_exceeds_viewport"; }
     return "unknown_error";
 }
 
-fn position_tip(spec: TipSpec&) -> TipPlacement {
+inline fn position_tip(spec: TipSpec&) -> TipPlacement {
     if spec.viewport_w <= 0 || spec.viewport_h <= 0 || spec.tip_w <= 0 || spec.tip_h <= 0 || spec.gap < 0 {
         return TipPlacement { ok: false, rc: 1, .. };
     }
